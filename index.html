@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="مِسمع — سجّل فهمك، وشوفه أوضح. حوّل شرحك الصوتي إلى درس للمراجعة.">
+  <title>مِسمع — تعلّم يبدأ بصوتك</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%237056e8'/%3E%3Cpath d='M11 17v6m7-11v16m7-12v8m7-14v20' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <section id="authView" class="auth-screen">
+    <div class="auth-art">
+      <a class="brand brand-light" href="#"><span class="brand-mark"><i></i><i></i><i></i></span><span>مِسمع</span></a>
+      <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+      <div class="nebula" aria-label="نُبرة، رفيقة المذاكرة">
+        <span class="nebula-fin fin-a"></span><span class="nebula-fin fin-b"></span>
+        <span class="nebula-face"><i class="eye eye-a"></i><i class="eye eye-b"></i><b class="smile"></b></span>
+        <i class="nebula-knot"></i><i class="nebula-glow"></i>
+      </div>
+      <div class="art-copy"><span class="eyebrow">مذاكرتك، بصوتك</span><h1>الفكرة اللي<br>تشرحها، <em>تثبت.</em></h1><p>احكي اللي فاكره. رتّب أفكارك. وارجع لها وقت ما تحب.</p></div>
+      <div class="art-bottom"><span>رفيقتك في المراجعة</span><strong>نُبرة <i>✳</i></strong></div>
+    </div>
+    <div class="auth-main">
+      <div class="auth-mobile-brand"><a class="brand" href="#"><span class="brand-mark"><i></i><i></i><i></i></span><span>مِسمع</span></a><span class="mobile-nebula">نُبرة ✳</span></div>
+      <div class="auth-card">
+        <span class="eyebrow" id="authEyebrow">مساحتك الدراسية الخاصة</span>
+        <h2 id="authTitle">أهلًا بعودتك</h2><p class="auth-sub" id="authSub">ادخل لحسابك، وكمّل من آخر فكرة سجلتها.</p>
+        <div class="auth-tabs"><button class="auth-tab active" data-mode="login">تسجيل الدخول</button><button class="auth-tab" data-mode="signup">حساب جديد</button></div>
+        <form id="authForm" class="form-stack">
+          <label id="nameWrap" class="field hidden">الاسم اللي نندهلك بيه<input id="displayName" autocomplete="name" placeholder="مثال: نور"></label>
+          <label class="field">البريد الإلكتروني<input id="email" type="email" autocomplete="email" placeholder="name@example.com" required></label>
+          <label class="field">كلمة المرور<input id="password" type="password" autocomplete="current-password" placeholder="٨ أحرف على الأقل" minlength="8" required></label>
+          <div id="authError" class="inline-error hidden" role="alert"></div>
+          <button id="authSubmit" class="button primary wide" type="submit">دخول إلى مساحتي <span>←</span></button>
+        </form>
+        <div class="divider"><span>أو</span></div>
+        <button id="googleButton" class="button google wide" type="button"><span class="google-g">G</span> المتابعة باستخدام Google</button>
+        <p class="auth-foot">بدخولك، أنت تبدأ مساحة خاصة للملاحظات والدروس بتاعتك.</p>
+      </div>
+      <footer class="auth-footer">مِسمع <span>·</span> سجّل فهمك، وشوفه أوضح</footer>
+    </div>
+  </section>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="brand side-brand" href="#home"><span class="brand-mark"><i></i><i></i><i></i></span><span>مِسمع</span></a>
+      <div class="side-label">مساحة التعلّم</div>
+      <nav class="side-nav" aria-label="التنقل الرئيسي">
+        <a href="#home" data-page="home" class="nav-link active"><span class="nav-icon">⌂</span> الاستوديو</a>
+        <a href="#library" data-page="library" class="nav-link"><span class="nav-icon">▤</span> مكتبتي <span id="libraryCount" class="nav-count">0</span></a>
+      </nav>
+      <div class="sidebar-bottom"><div class="side-note"><span class="note-spark">✳</span><b>الفهم يبدأ منك</b><p>اشرحها بطريقتك، والباقي نرتّبه سوا.</p></div><button id="profileButton" class="profile-chip"><span id="avatarInitial" class="avatar">م</span><span class="profile-meta"><b id="sideName">حسابي</b><small id="sideEmail">—</small></span><span class="more-dots">···</span></button></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div class="crumb"><span class="tiny-wave"><i></i><i></i><i></i></span><span>مساحة التعلّم</span><b>/</b><strong id="pageCrumb">الاستوديو</strong></div><div class="top-actions"><span class="privacy-pill"><i></i> مساحتك خاصة</span><button id="signOut" class="icon-button" title="تسجيل الخروج" aria-label="تسجيل الخروج">↪</button></div></header>
+      <section id="homePage" class="page home-page">
+        <div class="welcome-row"><div><span class="eyebrow">استوديو الفهم الصوتي</span><h1>أهلًا <span id="welcomeName">يا صديقي</span>،<br><em>احكي اللي فاكره عن الدرس.</em></h1><p>سجّل شرحك بصوتك. نرتّبه في نص، ونساعدك تراجع الفكرة قبل الامتحان.</p></div><div class="welcome-stamp"><span>صوتك</span><b class="stamp-arrow">↙</b><span>فهمك</span><div class="stamp-wave"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+        <div class="home-grid">
+          <div class="work-column">
+            <div class="section-top"><div><span class="eyebrow">خطوة ١ من ٣</span><h2>ابدأ من صوتك</h2></div><span class="session-state"><i></i> جاهز للتسجيل</span></div>
+            <label class="field subject-field">اسم المادة أو الدرس <small>اختياري</small><input id="subjectInput" maxlength="80" placeholder="مثال: دورة الماء"></label>
+            <section class="recorder-card">
+              <div class="recorder-top"><div><span class="eyebrow">مساحة التسجيل</span><h3 id="recorderTitle">احكيها بطريقتك</h3></div><span class="mic-badge">◖</span></div>
+              <p class="recorder-hint" id="recorderHint">خد نفس، وابدأ اشرح اللي فاكره. مش محتاج ترتّب كلامك.</p>
+              <div id="waveform" class="waveform" aria-label="موجة صوتية"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="record-controls"><button id="recordButton" class="record-button" aria-label="بدء التسجيل"><span class="record-dot"></span></button><div class="record-label"><b id="recordAction">ابدأ التسجيل</b><small id="recordTime">٠٠:٠٠</small></div><span class="record-format">العربية <i>·</i> صوت</span></div>
+              <div id="recordMessage" class="record-message hidden"></div>
+            </section>
+            <div id="transcriptArea" class="transcript-card hidden"><div class="section-top"><div><span class="eyebrow">خطوة ٢ من ٣</span><h2>ده اللي سمعناه</h2></div><button id="clearTranscript" class="text-button">امسح النص</button></div><textarea id="transcriptInput" rows="7" maxlength="30000" placeholder="اكتب أو عدّل التفريغ هنا…"></textarea><div class="transcript-footer"><span id="charCount">٠ حرف</span><button id="analyzeButton" class="button primary">رتّب أفكاري <span>←</span></button></div><p class="fine-print">نص الشرح يُرسل لمساعد خارجي لتحليله. راجع المحتوى قبل المشاركة.</p></div>
+            <div id="homeError" class="inline-error hidden" role="alert"></div>
+            <div id="stepsLine" class="steps-line"><div class="step active"><i>١</i><span><b>احكي</b><small>اشرح بطريقتك</small></span></div><b class="step-connector"></b><div class="step"><i>٢</i><span><b>راجع النص</b><small>صحّح اللي تحبّه</small></span></div><b class="step-connector"></b><div class="step"><i>٣</i><span><b>ذاكر</b><small>ملخص واختبار</small></span></div></div>
+          </div>
+          <aside class="info-column"><section class="guide-card"><span class="guide-icon">✳</span><span class="eyebrow">من كلامك لدرس</span><h2>شرحك هو نقطة البداية.</h2><p>مش بنبدأ بصفحة فاضية. بنسمع اللي فهمته، ونرتّب المعرفة حواليه.</p><ol><li><i>01</i><span><b>نص قابل للتعديل</b><small>راجع التفريغ قبل أي تحليل.</small></span></li><li><i>02</i><span><b>ملاحظات دقيقة</b><small>أهم الأفكار وما يحتاج مراجعة.</small></span></li><li><i>03</i><span><b>اختبار ومحادثة</b><small>راجع فهمك مع نُبرة.</small></span></li></ol></section><section class="recent-card"><div class="card-heading"><div><span class="eyebrow">من دفتر الصوت</span><h3>آخر دروسك</h3></div><a href="#library" class="round-arrow" aria-label="عرض المكتبة">↖</a></div><div id="recentLessons" class="recent-list"><p class="quiet">لما تحفظ أول درس، هتلاقيه هنا.</p></div></section><p class="ai-disclaimer">✳ المراجعة مساعدة للمذاكرة، مش بديلًا عن كتابك أو مدرسك.</p></aside>
+        </div>
+      </section>
+      <section id="libraryPage" class="page library-page hidden"><div class="page-intro"><span class="eyebrow">دفترك الصوتي</span><h1>مكتبتك، <em>مرتّبة على مزاجك.</em></h1><p>كل فكرة شرحتها محفوظة هنا، وجاهزة ترجع لها في أي وقت.</p></div><div class="library-toolbar"><span id="lessonCountLabel">٠ درس</span><div class="search-wrap"><span>⌕</span><input id="lessonSearch" placeholder="دوّر في دروسك…" aria-label="البحث في الدروس"></div></div><div id="lessonGrid" class="lesson-grid"></div></section>
+      <section id="lessonPage" class="page lesson-page hidden"><button id="backToLibrary" class="text-button back-link">→ كل الدروس</button><div id="lessonContent"></div></section>
+      <section id="profilePage" class="page profile-page hidden"><div class="page-intro"><span class="eyebrow">المساحة الشخصية</span><h1>حسابك، <em>على راحتك.</em></h1><p>حدّث الاسم اللي بيظهر في دفتر دروسك.</p></div><div class="profile-card"><div class="profile-large"><span id="profileAvatar" class="avatar large">م</span><div><span class="eyebrow">حساب مِسمع</span><h2 id="profileEmail">—</h2></div></div><label class="field">الاسم الظاهر<input id="profileNameInput" maxlength="80" placeholder="اسمك"></label><button id="saveProfile" class="button primary">حفظ التغييرات <span>←</span></button><p class="fine-print">معلومات حسابك ودروسك خاصة بحسابك.</p></div></section>
+      <footer class="main-footer"><span>مِسمع <i>·</i> سجّل فهمك، وشوفه أوضح</span><span>فكّر بصوت عالٍ، وتعلّم أوضح.</span></footer>
+    </main>
+  </div>
+  <dialog id="quizDialog" class="quiz-dialog"><form method="dialog"><button class="dialog-close" aria-label="إغلاق">×</button></form><div id="quizBody"></div></dialog>
+</body>
+</html>
